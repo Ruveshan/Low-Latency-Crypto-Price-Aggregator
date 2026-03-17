@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package priceaggregator.v1;
+
+option go_package = "github.com/ruveshannaik/low-latency-crypto-price-aggregator/gen/proto/priceaggregator/v1;priceaggregatorv1";
+
+service PriceAggregatorService {
+  rpc GetMidPrice(GetPriceRequest) returns (MidPriceResponse);
+  rpc GetSpread(GetPriceRequest) returns (SpreadResponse);
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+message GetPriceRequest {
+  string symbol = 1;
+}
+
+message MidPriceResponse {
+  string symbol = 1;
+  string exchange = 2;
+  double bid = 3;
+  double ask = 4;
+  double mid_price = 5;
+  int64 observed_at_unix_ms = 6;
+  int64 received_at_unix_ms = 7;
+}
+
+message SpreadResponse {
+  string symbol = 1;
+  string exchange = 2;
+  double bid = 3;
+  double ask = 4;
+  double spread_abs = 5;
+  double spread_bps = 6;
+  int64 observed_at_unix_ms = 7;
+  int64 received_at_unix_ms = 8;
+}
+
+message HealthCheckRequest {}
+
+message HealthCheckResponse {
+  string status = 1;
+  bool redis_ok = 2;
+  bool binance_stream_ok = 3;
+  int64 last_message_age_ms = 4;
+}
